@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: pop 0.6s ease;
+    position: relative;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    color: #e6005c;
+    margin-bottom: 15px;
+  }
+
+  .guilt {
+    color: #ff4d88;
+    font-size: 16px;
+    margin-top: 10px;
+    animation: shake 0.4s, fade 1.5s forwards;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+  }
+
+  @keyframes fade {
+    to { opacity: 0; }
+  }
+
+  button {
+    padding: 14px 34px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #yes {
+    background: #2ecc71;
+    color: white;
+  }
+
+  #yes:hover {
+    transform: scale(1.1);
+  }
+
+  #no {
+    background: #e74c3c;
+    color: white;
+    position: absolute;
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 24px;
+    animation: float 4s linear forwards;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="loveSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-game-level-completed-2059.mp3">
+</audio>
+
+<div class="card" id="card">
+  <h1>Will you be my Valentine? 🌹</h1>
+  <button id="yes">Yes 💖</button>
+</div>
+
+<button id="no">No 💔</button>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const card = document.getElementById("card");
+  const sound = document.getElementById("loveSound");
+
+  const guiltTexts = [
+    "Please think again 🥺",
+    "Are you sure? 💔",
+    "It would make me so happy 🥹",
+    "Don’t break my heart 😭",
+    "Just one yes… 💖"
+  ];
+
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform =
+      "scale(0.6) rotate(" + (Math.random() * 30 - 15) + "deg)";
+
+    showGuilt();
+  }
+
+  function showGuilt() {
+    const text = document.createElement("div");
+    text.className = "guilt";
+    text.innerText = guiltTexts[Math.floor(Math.random() * guiltTexts.length)];
+    card.appendChild(text);
+
+    setTimeout(() => text.remove(), 1500);
+  }
+
+  noBtn.addEventListener("mouseenter", moveNo);
+  noBtn.addEventListener("touchstart", moveNo);
+
+  yesBtn.onclick = () => {
+    sound.play();
+    noBtn.style.display = "none";
+
+    card.innerHTML = `
+      <h1>You said YES 😍💖</h1>
+      <p>You’re officially my Valentine 💌</p>
+      <p>Forever unlocked 🔐❤️</p>
+    `;
+
+    for (let i = 0; i < 40; i++) createHeart();
+  };
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-30px";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+</script>
+
+</body>
+</html>
